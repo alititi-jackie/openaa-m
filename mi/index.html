@@ -282,6 +282,17 @@
         font-size: 12px;
         padding: 22px 10px 70px;
       }
+      .footer a {
+        color: #8a93a1;
+        text-decoration: none;
+      }
+      .footer strong {
+        color: #4b5563;
+        font-weight: 700;
+      }
+      .footer .foot-copy {
+        margin: 6px 0 0;
+      }
       @media (max-width: 600px) {
         :root {
           --site-header-height: 56px;
@@ -572,7 +583,7 @@
       <div class="empty" id="empty">没有找到匹配的网址</div>
     </main>
     <button class="top" id="top" aria-label="回到顶部">↑</button>
-    <footer class="footer">m.openaa.com/mi · 个人导航</footer>
+    <footer class="footer"><nav><a href="https://go.openaa.com/" target="_blank" rel="noopener">OpenAA Go导航</a> · <a href="https://m.openaa.com/">OpenAA 个人地址本</a> · <strong>OpenAA 个人导航</strong></nav><p class="foot-copy">© 2026 m.openaa.com/mi · 个人导航</p></footer>
     <script>
       const input = document.getElementById("filter"),
         cards = [...document.querySelectorAll(".card")],
