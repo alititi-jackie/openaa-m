@@ -546,7 +546,14 @@
         color: #6b7280;
       }
 </style>
-  </head>
+  <style>
+.sites-wrap{position:relative;display:flex}
+.sites-menu{position:absolute;right:0;top:50px;width:136px;padding:6px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;box-shadow:0 4px 14px rgba(32,33,36,.12);z-index:120}
+.sites-menu[hidden]{display:none}
+.sites-menu a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:8px;color:#27272a;font-size:13px;text-decoration:none;white-space:nowrap}
+.sites-menu a:hover,.sites-menu a:focus-visible{background:#f4f4f5;outline:none}
+</style>
+</head>
   <body>
     <section class="auth-screen" id="authScreen" hidden>
       <form class="auth-card" id="authForm">
@@ -580,14 +587,14 @@
             <span class="brand-context">地址电话本</span>
           </a>
           <div class="site-actions">
-            <a class="icon-button" href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenAA 导航" title="OpenAA 导航">
+            <div class="sites-wrap"><button class="icon-button" type="button" data-sites-btn aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
                 <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
                 <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
                 <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
               </svg>
-            </a>
+            </button><nav class="sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener">OpenAA</a><a href="https://go.openaa.com/" target="_blank" rel="noopener">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener">Tools工具</a><a href="https://number.openaa.com/" target="_blank" rel="noopener">Number手机靓号</a></nav></div>
             <button class="icon-button" type="button" id="shareButton" aria-label="分享" title="分享">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"></circle>
@@ -925,5 +932,8 @@
       });
       initializeAccess();
     </script>
-  </body>
+  <script>
+(function(){var b=document.querySelector('[data-sites-btn]'),m=document.getElementById('sitesMenu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});m.addEventListener('click',function(e){if(e.target.closest('a'))close()})})();
+</script>
+</body>
 </html>
