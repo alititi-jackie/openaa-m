@@ -553,8 +553,14 @@
 .sites-menu a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:8px;color:#27272a;font-size:13px;text-decoration:none;white-space:nowrap}
 .sites-menu a:hover,.sites-menu a:focus-visible{background:#f4f4f5;outline:none}
 </style>
+  <style>
+    #navProgress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(37,99,235,0.15);opacity:0;z-index:9999;pointer-events:none}
+    #navProgressBar{height:100%;width:0;background:#2563eb}
+    @media (prefers-reduced-motion: reduce){#navProgress{display:none}}
+  </style>
 </head>
   <body>
+    <div id="navProgress" aria-hidden="true"><div id="navProgressBar"></div></div>
     <section class="auth-screen" id="authScreen" hidden>
       <form class="auth-card" id="authForm">
         <div class="auth-brand">
@@ -935,5 +941,52 @@
   <script>
 (function(){var b=document.querySelector('[data-sites-btn]'),m=document.getElementById('sitesMenu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});m.addEventListener('click',function(e){if(e.target.closest('a'))close()})})();
 </script>
+    <script>
+      /* Top navigation loading progress bar (same spec as openaa.com main site):
+         clicking a same-origin in-site link shows the bar, inner bar eases to 70%
+         over 5s; on a static multi-page site the old page unloads and the bar is
+         gone - the landing page never completes or fades it out. */
+      (function () {
+        var track = document.getElementById('navProgress');
+        var bar = document.getElementById('navProgressBar');
+        if (!track || !bar) return;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        var failsafe = null;
+        function reset() {
+          if (failsafe) { clearTimeout(failsafe); failsafe = null; }
+          bar.style.transition = 'none';
+          bar.style.width = '0';
+          track.style.opacity = '0';
+        }
+        function start() {
+          reset();
+          void bar.offsetWidth;
+          track.style.opacity = '1';
+          bar.style.transition = 'width 5s cubic-bezier(0.1, 0.6, 0.2, 1)';
+          bar.style.width = '70%';
+          failsafe = setTimeout(reset, 10000);
+        }
+        document.addEventListener('click', function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var t = e.target;
+          var a = t && t.closest ? t.closest('a') : null;
+          if (!a) return;
+          if (a.target && a.target !== '_self') return;
+          if (a.hasAttribute('download')) return;
+          var href = a.getAttribute('href');
+          if (!href || href.charAt(0) === '#') return;
+          var url;
+          try { url = new URL(a.href); } catch (err) { return; }
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+          if (url.origin !== location.origin) return;
+          if (url.pathname === location.pathname && url.search === location.search) return;
+          start();
+        }, true);
+        addEventListener('pageshow', function (e) {
+          if (e.persisted) reset();
+        });
+      })();
+    </script>
 </body>
 </html>
