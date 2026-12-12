@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAA 统一开发规范</title><style>body{margin:0;background:#f5f6f8;color:#222;font:16px/1.7 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:16px}article{background:white;border:1px solid #ddd;border-radius:12px;padding:20px}a{color:#1459aa}h1{font-size:24px}h2{font-size:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer}</style></head><body><main><a href="index.html">返回开发档案</a><h1>OpenAA 统一开发规范</h1><p>V1.0 · 2026-12-12</p><p><a href="id/index.html">灵感与构想</a> · <a href="template/index.html">项目模板</a> · <a href="README.md">档案维护规则</a></p><button id="copy">全文复制</button> <button id="download">下载 Markdown</button><span id="status" role="status"></span><article><pre id="doc"># OpenAA 统一开发规范 V1.0
+
+生效日期：2026-12-12
+
+适用于所有新网站、新系统及重大功能或架构变更，包括 ID001。现有已授权任务不因本规范自动停止，但新增方案须按适用条件审查。目标：简单好用、结构清晰、安全可靠、长期维护，尽量把反复修改留在设计阶段。
+
+## 一、八阶段流程
+
+1. 构想：明确定位、用途、用户群体。
+2. 需求讨论：明确功能范围、操作方式及排除项。
+3. 完整设计：页面、业务、数据、权限、技术及验收方案。
+4. 独立审查：由另一 AI 或开发人员检查遗漏、冲突、安全及异常；原设计者复核并整合，必要时重复审查。
+5. 开发定稿：全部适用条件满足，形成有版本的完整开发规格书，站长明确批准开工。
+6. 正式开发：按定稿集中实施。
+7. 全面验收：按标准检查功能、代码、安全、数据、界面及部署。
+8. 正式归档：按 README.md 更新实际完整功能表、原表红字记录及待开发任务。
+
+前五阶段不写正式业务代码、不创建正式业务数据库、不发布正式系统。必要的界面样板、隔离技术验证可以进行，但不得当作正式开发或使用真实生产数据。
+
+## 二、20项开发准入条件
+
+1. 项目定位及目标用户
+2. 功能范围及明确排除项
+3. 全部页面及导航结构
+4. 手机端及电脑端界面
+5. 注册、登录及账号管理
+6. 角色、权限、授权范围及撤权
+7. 完整业务流程及状态变化
+8. 数据库结构、约束及数据关联
+9. 新增、修改、删除及恢复规则
+10. 历史数据及操作日志
+11. 日期、时间、时区及计算规则
+12. 并发、版本冲突及重复提交
+13. 网络异常及错误处理
+14. 前端、后端、数据库安全
+15. 代码目录、模块及公共组件
+16. 技术选型及第三方服务
+17. 性能、运营成本及扩展能力
+18. 部署、备份、恢复及迁移
+19. 完整测试方案及验收标准
+20. 独立审查及站长最终确认
+
+每项记录状态（待确定、已确定、不适用）、对应规格书章节、决定及证据。不适用必须说明理由；不能以遗漏、默认值、占位文字或未经验证的假设当作已确定。技术选型须核实必要资源、权限、成本及可行性；未获得必要账号、环境或授权属于开工阻碍。独立审查须记录审查人、意见、处理结果及未关闭事项。站长确认须记录批准日期及规格书版本。全部适用条件确定且不适用项有理由、审查问题关闭、站长明确批准后才允许正式开发。任何必要问题未确定，先提出可选方案及建议，待确定后再开工。不能以勾选清单替代证据或批准。
+
+## 三、设计与审查要求
+
+开发人员主动发现遗漏，而非仅回答站长的问题。逐项考虑正常流程、异常流程、边界、权限、数据一致性及可测试结果。明确数据所有权、授权来源、撤权、后端强制校验、删除影响、历史关联、并发事务、失败重试、幂等、时间边界等适用规则。优先复用现有公共组件和成熟方案，避免无必要复杂化。每个功能应有可执行验收条件；对已有系统先核对真实代码、数据库及部署，不重复开发。独立审查未完成不得宣称通过。
+
+## 四、定稿后的变更
+
+代码缺陷：按定稿直接修复。实现细节优化：不改变功能、业务规则、安全、数据及架构前提下可合理优化并记录。功能或架构变更：先记录影响范围、迁移及验收方案，经站长确认后实施；涉及核心规则时重新审查相关准入条件。发现阻碍时暂停受影响部分，不擅自决定，不掩盖未完成事项。保护生产数据，危险操作另行取得授权。
+
+## 五、交付与验收
+
+提交完整规格书、准入检查记录、独立审查及批准记录；开发后提交代码、迁移、部署、测试证据及剩余问题。构建成功不等于验收。使用隔离测试数据验证权限、并发、异常、恢复等适用场景，不在生产环境做破坏性测试。遵守 README.md 的档案维护规则；未验收任务不得核销。规范是流程约束，不代表已有项目自动通过准入。
+</pre></article><script>const doc=document.getElementById('doc').textContent;document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(doc)}catch{const t=document.createElement('textarea');t.value=doc;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){document.getElementById('status').textContent='复制失败，请手动选择正文';return}}document.getElementById('status').textContent='已复制'};document.getElementById('download').onclick=()=>{const u=URL.createObjectURL(new Blob([doc],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='standard.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};</script></main></body></html>
