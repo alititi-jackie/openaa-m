@@ -4,7 +4,7 @@ ACF · 待开发任务
 项目：6839168-dev/acf-site（main）
 生产网站：https://acf.openaa.com/cloud-work.html
 Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
-开发表：specification.md（V1.1）
+开发表：specification.md（V1.2）
 
 执行说明
 
@@ -30,8 +30,14 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 已提交代码基线：42a535707a1d98beb39f0590389548cfadb3c480、4836c18826b9747a8de8518e9e7c3d619c18cd8b、1a3b8e0b357f9f24c6a6725d6df2924e7fe5a3b8。已修改内容见 revision.md。
 
 ## ACF-001 完善正常录入日期后端限制
-状态：待开发
+状态：待验收
 确定日期：2026-12-12
+
+2026-12-12 · ACF-001（待验收）：生产数据库已新增正常草稿日期校验，按纽约工厂日期及管理员期限限制新增和改期，逾期草稿保留原日期。业务提交 e1eaef3，迁移编号对齐提交 553f789，生产迁移 20261212181714_draft_date_guard。
+
+已验证：在回滚事务的临时表中测试全部八档期限、未来日期、逾期新增及改期限制、旧草稿保留原日期。测试设置已回滚。
+
+待验证：调整 report_workflow.sql 的逾期草稿测试数据，模拟先保存再过期，验证编辑、删除和补交审批全流程；补测纽约午夜及夏令时边界。本批上线范围为数据库。
 
 * 使用服务器时间与工厂时区，禁止新增超过管理员期限的正常草稿及未来日期；期限包含当天，NULL 表示不限过去日期。
 * 已有逾期草稿继续保留，可修改内容、删除、申请补交，但不得改变原工作日期；正常草稿不得改为逾期日期。
