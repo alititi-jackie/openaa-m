@@ -11,6 +11,22 @@
 - tasks.md：待开发任务，记录已确定方案及尚未确定的建议。
 - index.html：内嵌三份文档，支持目录、全文复制、Markdown、ZIP及离线浏览。
 
+## 新建项目：使用统一模板
+
+标准模板在 dev/template/，包括完整网页、三份 Markdown 及内嵌的执行规则。模板不是正式项目，不列入首页项目搜索及任务统计。
+
+推荐执行：
+
+```bash
+python3 dev/create.py box.openaa.com --name "OpenAA Box" --repo "owner/repository" --description "网站简介"
+```
+
+参数 domain 必填，其他可选；--branch 默认 main。脚本防止覆盖已有项目、初始化四个文件、添加首页卡片、同步并检查。此示例不代表已为 Box 建档。生成后须核查真实项目、填写功能表，把首次完整功能表复制到 revision.md 后添加初次建档红字、录入已确定任务，并更新首页简介及版本信息。模板占位内容不得当作实际功能。
+
+手动方式：复制 dev/template/ 为正式域名目录，替换三份 Markdown 中的 NAME、DOMAIN、REPO、BRANCH、DATE、DESCRIPTION 占位字段；修改 index.html 的 title、h1、ZIP文件名；在首页加入项目卡片，data-task-count 使用域名。运行同步及检查，验证实际页面、下载和离线查看。模板自身也纳入同步检查。
+
+模板入口：https://m.openaa.com/dev/template/
+
 ## 任务管理规则
 
 每项使用独立、稳定的编号，标题格式为 `## 项目编号 任务名称`，下一行 `状态：待开发`，随后确定日期、要求及验收标准。编号不得重复使用；从 Git 历史检查曾用编号。
@@ -42,7 +58,7 @@
 2. 功能变更已提交后，将修改前 specification.md 完整复制为 revision.md，在底部追加 `<div style="color:red">日期：实际修改内容</div>`；若未验收，明确注明，并保留待验收任务。
 3. 结合原文及实际修改重新整理 specification.md，更新版本和日期，保留所有未涉及的有效功能及验收标准；不将尚未实现的方案写成已完成。
 4. 首次建档两份功能表使用相同原文，revision.md 底部注明建档日期；tasks.md 可为空任务说明。
-5. 运行 `python3 dev/sync.py` 同步三份文档和首页任务数量，运行 `python3 dev/sync.py --check` 检查一致性。新项目可复制现有项目网页模板，修改项目名称、标题、下载文件名及首页卡片（data-task-count 使用域名）。
+5. 运行 `python3 dev/sync.py` 同步三份文档和首页任务数量，运行 `python3 dev/sync.py --check` 检查一致性。新项目优先使用 dev/create.py 或复制 dev/template/，不要复制其他正式项目的业务内容。
 6. 首页更新项目名称、简介、版本、日期；检查网页、复制、下载及离线使用后提交 GitHub。更早版本通过 Git 历史查看。
 7. 不保存真实密码、密钥、访问令牌或员工私人数据；公开部署前审核内容，隐藏链接不能替代访问控制。
 

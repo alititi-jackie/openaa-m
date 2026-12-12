@@ -17,7 +17,7 @@ def main():
     failed = False
     counts = {}
     for folder in sorted(ROOT.iterdir()):
-        if not folder.is_dir() or "." not in folder.name:
+        if not folder.is_dir() or (folder.name != "template" and "." not in folder.name):
             continue
         try:
             data = {name: (folder / name).read_text(encoding="utf-8") for name in FILES}
