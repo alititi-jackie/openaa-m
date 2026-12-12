@@ -4,7 +4,7 @@ ACF · 待开发任务
 项目：6839168-dev/acf-site（main）
 生产网站：https://acf.openaa.com/cloud-work.html
 Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
-开发表：specification.md（V1.3）
+开发表：specification.md（V2.0 实际代码基准版）
 
 执行说明
 
