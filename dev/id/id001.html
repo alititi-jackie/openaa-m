@@ -1,47 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美国华人工作记录平台 · 灵感与构想</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f5f6f8;color:#222;margin:0}main{max-width:850px;margin:auto;padding:16px}article{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;overflow-wrap:anywhere}a{color:#1459aa}h1{font-size:24px}h2{font-size:20px}.red{color:#b91c1c}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}header a{margin-right:auto}button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer}section+section{border-top:1px solid #ddd;margin-top:20px;padding-top:8px}p{white-space:pre-wrap}small{color:#666}@media(max-width:480px){article{padding:14px}button{font-size:14px}}</style></head><body><main><header><a href="index.html">返回灵感与构想</a><button id="link" type="button">复制链接</button><button id="copy" type="button">复制内容</button></header><div id="status" role="status" aria-live="polite"></div><article id="content"><h1>美国华人工作记录平台</h1><section><h2 class="red">2026-12-12 · 原始构想（历史记录）</h2><p>计划参考现有微信工作记录表，构想一个支持账号登录及云端保存的版本。
-
-参考页面：https://m.openaa.com/wxwork.html
-
-现有免登录版功能：录入、查看、设置三个入口；选择日期、人员、日班或夜班，直接粘贴微信工作汇报原文；支持多条记录确认及批量保存、草稿、历史记录修改和删除；按日、周、月及全部查询，按人员筛选及关键词搜索；人员名单及默认班次设置、报表导出、JSON 备份及合并恢复。目前数据保存在当前浏览器。
-
-登录版初步构想：尽量保留现有简洁的录入、查看、设置界面及报表功能，考虑登录后将记录和设置保存到云端，支持更换设备后继续使用，并研究原免登录版备份导入及数据隔离。账号分配方式、是否多人协作、权限、数据库及部署方式留待后续讨论，不预先定案。
-
-保留现有免登录版，不修改现有页面。本内容仍处于构想阶段，未经站长同意，不得开发。</p></section><section><h2 class="red">2026-12-12 · 最新完整构想</h2><p>一、项目定位
-面向在美国工作的华人老板、管理人员及普通员工，提供通用的工作内容、出勤、工时、收入及工资结算记录工具。适用于餐馆、超市、美甲、装修建筑、工厂维修、仓库物流、外卖、家政清洁等行业。不是 ACF 企业管理系统，不局限于微信汇报，不按行业分别开发。
-
-二、使用方式
-个人记录：记录本人每日工作、工时及收入。
-多人记录：老板或管理人员在自己的账号内管理多名员工的记录，员工姓名作为记录对象，无须分别注册。
-多工作记录：同一用户可分别记录多个工作单位或工作项目。
-建议开放注册，每个账号拥有独立数据空间，账号之间严格隔离；第一版不引入复杂角色及审批流程。
-
-三、通用记录项目
-日期为基础必填项；姓名、工作内容、工作单位或项目、地点、班次、上下班时间、休息时间、工作时长、正常工资、加班工资、小费、提成、工作数量、其他收入、支出费用、结算状态及备注等按需要开启或关闭。未开启项目不占用录入界面。提供餐馆、美甲、超市、维修、装修等行业预设，用户可自行调整，不限制行业。关闭字段不应删除已有历史数据。
-
-四、录入
-参考 https://m.openaa.com/wxwork.html 的简洁移动端操作方式，支持直接粘贴微信汇报原文或手动输入、多条记录确认、批量保存、云端草稿、复制昨日记录、一键上下班及手动补录。支持跨午夜班次、休息时间和工时计算。按用户启用项目显示输入项；收入可自动计算，也允许按实际情况手动记录。保留现有免登录版，不修改原页面。
-
-五、查看
-按日、周、月及全部查询，按人员、工作单位或项目筛选，支持关键词搜索、历史记录修改及删除。保留工作内容原文及段落。导出及分享支持微信文字、Excel、PDF，并考虑中英文报表。
-
-六、统计
-独立统计栏目，按日期范围、人员及工作汇总出勤天数、工时、工资、小费、提成、其他收入及支出。支持工资核对，区分应收或应付、已结算、未结算及部分结算，避免将重复结算计入收入。具体结算规则后续细化。
-
-七、工资及收入方式
-支持时薪（小时×时薪）、日薪（天数×日薪）、固定月薪、计件（数量×单价）、提成（业绩×比例）、小费及手动固定金额，允许组合使用。正常工资、加班工资、小费、提成等分别记录，避免重复计算。默认美元。统计用于记录及核对，不代替正式发薪、报税或劳动法规合规计算；加班规则及具体计算细节后续讨论。
-
-八、设置
-管理人员名单、工作单位或项目、默认班次、记录项目、行业预设、工资方式及账号设置。支持登录、退出、修改密码、JSON 备份与合并恢复，研究导入原免登录版历史备份。跨设备同步记录、设置和草稿，保护账号数据。
-
-九、主要栏目
-录入 / 查看 / 统计 / 设置。手机优先，兼容电脑和平板，保持界面简洁。仅开启工作内容时可作为工作日记；开启工时可作为工时本；开启收入可作为工资账本；添加多人可作为员工记录工具。
-
-十、技术方向
-GitHub 管理源码，Vercel 部署，Supabase 提供账号认证、数据库及 RLS 数据隔离。暂不讨论域名、仓库名称及具体部署配置。
-
-十一、构想边界
-以上为当前已讨论确认的构想方向，尚非正式开发规格。具体字段、工资结算细节、账号认证及数据结构等后续讨论。未经站长同意不得开始开发。</p></section><!-- 后续记录在此追加 section，保留原文。 --></article></main><script>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ID001 · 美国华人工作记录平台开发规格书</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f5f6f8;color:#222;margin:0}main{max-width:850px;margin:auto;padding:16px}article{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;overflow-wrap:anywhere}a{color:#1459aa}h1{font-size:24px}h2{font-size:20px}.red{color:#b91c1c}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}header a{margin-right:auto}button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer}section+section{border-top:1px solid #ddd;margin-top:20px;padding-top:8px}p{white-space:pre-wrap}small{color:#666}@media(max-width:480px){article{padding:14px}button{font-size:14px}}</style></head><body><main><header><a href="index.html">返回灵感与构想</a><button id="link" type="button">复制链接</button><button id="copy" type="button">复制内容</button></header><div id="status" role="status" aria-live="polite"></div><article id="content"><h1>ID001 · 美国华人工作记录平台</h1><p>完整开发需求与技术规格书<br>2026-12-12 · 现行定稿<br>本文件替代全部旧构想。</p><section><h2>01 项目定位与范围</h2><p>面向美国华人个人、老板及管理人员的通用工作记录工具，适用于餐馆、超市、美甲、工厂、装修等行业。以现有微信工作免登录版为基础，增加账号登录、云端同步、可配置工时及快捷输入。不是 ACF 企业管理系统。只设录入、查看、设置三个主入口。正式站名、域名及新仓库名称由站长另定。现有免登录版及 ACF 不作修改。</p></section><section><h2>02 参考实现</h2><p>免登录版：https://m.openaa.com/wxwork.html（alititi-jackie/openaa-m 的 wxwork.html）。参考人员名单、默认班次、录入、查询及 Excel 操作。
+ACF：https://acf.openaa.com/（6839168-dev/acf-site 的 work/app.js，尤其 reportText、copyDay、bindCopy、renderDays）。参考快捷内容、按人员日期分组及长按复制。
+登录版生活收支账本：https://openaa.com/profile/ledger（alititi-jackie/openaa-app）。参考统一 Excel 下载、分享、备份、恢复交互。开发前核对账本实际源码及 ACF 快捷输入实现；目前已核实免登录版及 ACF 长按复制源码，账本及快捷输入细节尚未核实，不得声称已经复用。若参考实现与本规格冲突，以本规格为准。</p></section><section><h2>03 账号与数据</h2><p>使用邮箱注册、验证、登录、退出、找回及修改密码。一个账号一个独立数据空间；个人可只添加自己，老板可添加多名员工，人员只是记录对象，无须分别注册。无组织层级、员工子账号、审批及管理员授权体系。记录、人员、设置及草稿云端保存，跨设备同步。退出时清除本机账号专属缓存，禁止串号。</p></section><section><h2>04 录入</h2><p>日期默认用户当地当天，可选择历史日期；选择人员及日班/夜班，默认班次按人员设置，允许更改；夜班归入用户选择的工作日期，不自动跨日拆分。工作内容为多行文本，保留原文、换行及编号，支持粘贴微信文字。日期、人员、班次及工作内容必填。可添加多条待保存记录、确认后批量保存，单条也可保存；云端草稿不计入正式统计，成功保存后清除对应草稿，失败保留内容，防止重复提交。</p></section><section><h2>05 工作时长</h2><p>账号设置中可选择必填或选填，初始建议选填。取消所有人员默认工时及自动预填，每次新建时工时为空。直接输入非负整数小时和0–59分钟，允许仅填其中一项，另一项按0计算；有效工时必须大于0，空值与0区分，数据库保存整数分钟或NULL。必填时未填不得保存，选填时允许为空。修改规则不追溯历史记录；编辑历史记录时如原工时为空，不强制补填未修改的工时。用户在设置中新增、修改、删除、排序常用工时；点击快捷时长替换当前工时，可手动修改或清空。无快捷项则隐藏快捷栏。</p></section><section><h2>06 快捷输入公共组件</h2><p>常用工时放在小时分钟输入框下方，常用内容放在工作内容框下方。两者使用同一公共横向快捷选择组件，字体、圆角、高度、颜色、间距统一；始终一行、不换行，超出宽度左右滑动，隐藏滚动条但保留触摸、鼠标及键盘操作。常用内容点击追加文字，不覆盖已有内容，保留段落；常用工时点击替换小时分钟。各账号分别设置两组快捷项，新增、修改、删除及上下箭头排序，不使用数字排序。空列表隐藏，不占空间。</p></section><section><h2>07 查看与统计</h2><p>按日、周、月、全部查询，周一至周日；支持日期切换、人员筛选及关键词搜索。以人员稳定ID＋工作日期分组，一人一天一张卡片，卡片显示日期、姓名、班次、项目数量及累计工时，内部按顺序编号列出每条工作内容及已填工时；混合班次时在明细标明班次。默认日期倒序，同日顺序稳定。统计显示人数、记录数、工作天数及工时，工作天数按人员＋日期去重；周/月及当前筛选范围可查看每人和合计工时。同一人同一天多条记录的实际工时相加，不按默认时长推算。空工时不参与合计，不显示0小时或未填写；整张卡片或整个筛选结果无工时时隐藏对应工时统计。</p></section><section><h2>08 编辑与删除</h2><p>查看页总标题右侧放编辑按钮。正常模式所有卡片不显示修改、删除、复制按钮；点击编辑后各条工作明细才显示修改/删除，按钮变为完成。修改或删除单条后保持编辑模式并刷新统计；删除前明确确认。点击完成、离开查看页或刷新后恢复正常模式。允许修改日期、人员、班次、内容及工时，修改后重新分组。无需审批、撤回期限、批量删除或额外管理页面。</p></section><section><h2>09 长按复制（与ACF统一）</h2><p>复用或等效实现 ACF work/app.js 的 bindCopy、copyDay、reportText。手机长按550毫秒直接复制整张人员日期卡片；任一方向移动超过10像素取消，pointerup/cancel/leave取消计时；电脑右键复制，卡片聚焦时回车或空格复制；按钮、输入框、标签等交互元素不触发复制，防止右键和长按重复触发。优先 Clipboard API，失败时使用临时textarea兼容复制；成功提示“已复制，可直接粘贴到微信”，失败提示“复制失败，请重试”。复制纯文字：第一行姓名、班次；第二行日期、项目数及有值时的累计工时；后续按1、2、3编号列出各项工时及原文，混合班次标明各项班次。无工时则省略工时字段，不输出空占位。保留原文换行，不包含修改删除按钮文字。正常及编辑模式均支持长按非操作区域。</p></section><section><h2>10 设置</h2><p>人员名单管理参考免登录版：新增、修改姓名、删除或停用、排序及默认日夜班；姓名修改不改变稳定ID，历史记录仍归属原人员；删除人员不得级联删除历史，保留历史显示和查询能力。设置工作时长必填/选填、常用时长、快捷内容、账号及Excel备份恢复。无需行业模板、工资设置或复杂权限。</p></section><section><h2>11 Excel 下载、分享、备份、恢复</h2><p>统一使用同一种版本化.xlsx文件格式，兼容Excel及WPS，不另设JSON、PDF或CSV。查看页下载/分享当前日、周、月、全部及人员筛选范围内的记录；分享使用系统文件分享（支持时），不支持则提供下载。设置页完整备份包含全部正式记录、人员及默认班次、两组快捷项、工时规则及可恢复的草稿，不包含密码、令牌或密钥。普通报表不泄露无关人员或账号设置。工作报表为第一工作表，竖向A4打印、自动换行、保留原文、按人员日期分组；工时汇总仅在有工时数据时显示；混合数据未填工时单元格留空。建议结构化工作表：工作报表、工时汇总（适用时）、原始记录、人员设置、快捷输入、文件信息，完整备份另含草稿及账号偏好数据；所有可恢复数据有稳定ID及格式版本。普通报表与完整备份使用同一解析器和结构约定，缺少设置不覆盖现有设置。恢复前校验格式、版本、日期、字段及关联，预览新增、重复、冲突、无效数量；默认合并，相同ID相同内容跳过，冲突由用户确认，不静默覆盖；跨账号导入时所有记录重新归属当前账号，必要时映射ID，不能访问原账号数据。事务化导入，失败回滚，禁止公式注入、超大文件及不可信外部链接。原免登录版JSON不作为新版支持格式；若需迁移旧数据另行确认，不擅自增加入口。</p></section><section><h2>12 技术架构</h2><p>GitHub管理代码、Vercel部署、Supabase Auth及PostgreSQL数据库。建议TypeScript模块化实现，适用时复用openaa-ui，移动优先，兼容电脑和平板。建议表：profiles、people、work_records、quick_phrases、quick_durations、user_settings、drafts。work_records含id、user_id、person_id、work_date(date)、shift、duration_minutes(nullable integer)、content、created_at、updated_at。人员、快捷项有稳定ID、排序及所属账号；草稿与正式记录分离。所有私有表启用RLS，SELECT/INSERT/UPDATE/DELETE均限制auth.uid()，关联人员必须属于同账号，服务角色密钥不得进入前端。数据库约束验证工时、班次及关联；必填规则在正式保存服务端路径验证，历史数据不被批量改写。使用幂等保存、事务导入、版本化迁移；日期按用户当地日历保存，不因UTC转换偏移。</p></section><section><h2>13 界面与体验</h2><p>三个主入口统一布局，录入紧凑，尽量减少滚动；卡片层次清晰、无重复操作按钮。快捷栏一行横滑；查询、保存、导入及导出有明确反馈，空状态、加载、错误及网络失败可理解；避免重复提交。可访问性：输入标签、键盘焦点、触控区域、对比度、长按替代操作。无工时的记录不显示无意义占位。</p></section><section><h2>14 明确不开发</h2><p>工资、收入、小费、提成、支出、工资结算、打卡、GPS、上下班自动计时、行业模板、工作单位或项目字段、组织架构、审批、员工子账号、独立统计栏目、PDF/CSV/JSON备份、批量删除及其他未确认功能。不得修改参考站点，不得擅自扩展需求。</p></section><section><h2>15 验收清单</h2><p>① 注册验证、登录、找回密码及退出正常；两账号互相无法读取或修改数据，跨设备同步正常。
+② 日期、人员、班次、默认班次、文本粘贴、多条保存、草稿恢复、失败重试及防重复正常。
+③ 工时默认空、必填/选填切换、手动小时分钟、快捷替换、清空、历史不受影响；同日多条及周/月累计正确。
+④ 两组快捷栏样式一致、始终单行横滑、设置增删改排序生效、空列表隐藏。
+⑤ 日周月全部、人员筛选、关键词、按人员日期分组、混合班次、无工时隐藏及统计正确。
+⑥ 编辑按钮切换、单条修改删除确认、重新分组、退出恢复正常模式。
+⑦ 手机550毫秒长按、滑动取消、电脑右键、键盘复制、成功失败反馈、微信粘贴格式及无工时省略与规格一致。
+⑧ Excel/WPS打开及竖向打印正常，下载分享范围准确，完整备份可恢复，重复导入不重复、冲突可确认、跨账号隔离、失败回滚。
+⑨ 手机及电脑实际验收、构建、数据库迁移、部署、权限测试及代码检查通过。</p></section><section><h2>16 开发执行规则</h2><p>本文件是ID001唯一现行开发规格，旧构想全部废止。正式开发前核对参考源码，明确新仓库、域名、Supabase项目及部署配置；未获站长正式开工授权前不施工。获得授权后按规格实现，不重复讨论已定功能；遇到实质冲突或未确定事项先提出建议，不擅自扩展。完成后提交代码、迁移、部署及验收记录，更新开发档案。保护生产数据及参考站点。</p></section></article></main><script>
 const byId=id=>document.getElementById(id);let timer;async function copy(value){let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch{}finally{t.remove()}}byId("status").textContent=ok?"已复制":"复制失败，请手动复制";clearTimeout(timer);timer=setTimeout(()=>byId("status").textContent="",2000)}
 byId("link").onclick=()=>copy(new URL(location.pathname.split("/").pop(),"https://m.openaa.com/dev/id/").href);byId("copy").onclick=()=>copy(byId("content").innerText.trim());
 </script></body></html>
