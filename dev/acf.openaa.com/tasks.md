@@ -4,7 +4,7 @@ ACF · 待开发任务
 项目：6839168-dev/acf-site（main）
 生产网站：https://acf.openaa.com/cloud-work.html
 Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
-开发表：specification.md（V1.2）
+开发表：specification.md（V1.3）
 
 执行说明
 
@@ -29,6 +29,10 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 
 已提交代码基线：42a535707a1d98beb39f0590389548cfadb3c480、4836c18826b9747a8de8518e9e7c3d619c18cd8b、1a3b8e0b357f9f24c6a6725d6df2924e7fe5a3b8。已修改内容见 revision.md。
 
+## 本次生产部署与验收进度
+
+2026-12-12 · ACF-002 至 ACF-007：已部署任务历史和取消、审批结果和云端已读、团队查看独立授权、永久删除快照清理以及明细编号。业务合并 a09570c，Vercel 生产部署 READY，正式入口返回 HTTP 200。数据库迁移 20261212185802、20261212185813、20261212185950、20261212185951。旧历史缺少明细编号时的部分删除仍有归属限制。三组隔离 SQL 回归通过，两组在生产使用临时身份和回滚事务复测通过；手机、电脑及 Excel 操作待验收。 以下各任务中较早的分支记录为历史进度，以此处最新部署信息为准。
+
 ## ACF-001 完善正常录入日期后端限制
 状态：待验收
 确定日期：2026-12-12
@@ -46,7 +50,7 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 * 验收：1、2、3、5、7、15、30天及不限期限、午夜和夏令时边界、旧草稿编辑及提交审批均正常。
 
 ## ACF-002 完善领导任务管理
-状态：开发中
+状态：待验收
 确定日期：2026-12-12
 
 2026-12-12 开发记录：已发送任务列表、状态、创建者或管理员取消任务、保留历史及同日去重。 实现在业务分支 work/remaining-report-features（3a45177、c2c6ad0）。尚未合并、部署或验收。
@@ -58,7 +62,7 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 * 后端校验身份、审批权限、人员范围及任务状态，保持界面简洁。
 
 ## ACF-003 增加审批结果通知
-状态：开发中
+状态：待验收
 确定日期：2026-12-12
 
 2026-12-12 开发记录：审批结果入口、退回及取消原因、申请详情定位及云端已读。 实现在业务分支 work/remaining-report-features（3a45177、c2c6ad0）。尚未合并、部署或验收。
@@ -69,7 +73,7 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 * 优先复用现有业务数据；不增加频繁弹窗、不强制处理、不依赖短信邮件。
 
 ## ACF-004 独立团队报表查看权限
-状态：开发中
+状态：待验收
 确定日期：2026-12-12
 
 2026-12-12 开发记录：团队查看授权、旧领导权限迁移、团队导出限制、审批原版本和管理查询。 实现在业务分支 work/remaining-report-features（3a45177、c2c6ad0）。尚未合并、部署或验收。
@@ -95,7 +99,7 @@ Supabase 项目：acf-site，Project ID：llmeppxjdbzrmlrysxjw
 * 不得为了测试删除真实员工数据；不可逆清理现有生产历史前提供影响范围与安全评估并取得授权。使用临时数据及事务回滚验证。
 
 ## ACF-006 代码整理及项目说明
-状态：开发中
+状态：待验收
 确定日期：2026-12-12
 
 2026-12-12 开发记录：新增根目录 README，更新 REPORTS.md、员工名称分页以及逾期草稿回归数据。仍需对照全部整理要求复核。 实现在业务分支 work/remaining-report-features（3a45177、c2c6ad0）。尚未合并、部署或验收。
