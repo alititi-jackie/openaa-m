@@ -29,7 +29,7 @@ openaa-ui/：公共组件技术档案。
 保留 Git 历史及档案同步检查，避免多处维护同一份资料。正式实施前核实仓库创建权限、DNS配置、部署方式、访问保护、迁移及回滚方案，并完成20项准入检查、独立审查及站长最终确认。
 
 七、当前执行边界
-本记录仅保存构想，不创建新仓库、不修改 DNS、不迁移或删除现有档案、不部署新站。待站长确认正式方案后执行。</p></section><!-- 后续记录在此追加 section，保留原文。 --></article></main><script>
+本记录仅保存构想，不创建新仓库、不修改 DNS、不迁移或删除现有档案、不部署新站。待站长确认正式方案后执行。</p></section><!-- 后续记录在此追加 section，保留原文。 --><section><h2 class="red">2026-12-12 · 补充要求：简单易用及 AI 交接</h2><p>开发中心以简单、实用为首要原则，不做复杂后台、仪表盘或多余操作。首页直接显示网站档案、构想、规范及模板，支持简单搜索。每份档案及构想页面顶部统一提供“复制链接”和“复制内容”两个明显按钮，手机及电脑均可使用；复制链接为该页面或当前文档的正式完整网址，复制内容为当前文档完整可读正文（保留标题、编号、换行及必要表格信息，不含导航和按钮）。项目档案另提供“复制全部档案”一次复制完整功能表、修改记录及待开发任务，便于直接交给 AI。提供可选的一键复制审查指令，不强制用户填写表单。复制成功或失败有明确反馈，失败可手动复制；保留原有下载和离线浏览功能。页面使用稳定链接，项目改名不影响构想编号。无需登录即可读取可公开分享的非敏感档案；访问保护方案仍需定稿确认，敏感内容不得公开。验收时实际测试手机、电脑、复制后粘贴到 AI 对话、直接打开分享链接及离线浏览。以上为构想补充，不代表授权开发。</p></section></article></main><script>
 const byId=id=>document.getElementById(id);let timer;async function copy(value){let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch{}finally{t.remove()}}byId("status").textContent=ok?"已复制":"复制失败，请手动复制";clearTimeout(timer);timer=setTimeout(()=>byId("status").textContent="",2000)}
 byId("link").onclick=()=>copy(new URL(location.pathname.split("/").pop(),"https://m.openaa.com/dev/id/").href);byId("copy").onclick=()=>copy(byId("content").innerText.trim());
 </script></body></html>
