@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美国华人工作记录平台 · 灵感与构想</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f5f6f8;color:#222;margin:0}main{max-width:850px;margin:auto;padding:16px}article{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;overflow-wrap:anywhere}a{color:#1459aa}h1{font-size:24px}h2{font-size:20px}.red{color:#b91c1c}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}header a{margin-right:auto}button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer}section+section{border-top:1px solid #ddd;margin-top:20px;padding-top:8px}p{white-space:pre-wrap}small{color:#666}@media(max-width:480px){article{padding:14px}button{font-size:14px}}</style></head><body><main><header><a href="index.html">返回灵感与构想</a><button id="link" type="button">复制链接</button><button id="copy" type="button">复制内容</button></header><div id="status" role="status" aria-live="polite"></div><article id="content"><h1>美国华人工作记录平台</h1><section><h2 class="red">2026-12-12 · 原始构想（历史记录）</h2><p>计划参考现有微信工作记录表，构想一个支持账号登录及云端保存的版本。
+
+参考页面：https://m.openaa.com/wxwork.html
+
+现有免登录版功能：录入、查看、设置三个入口；选择日期、人员、日班或夜班，直接粘贴微信工作汇报原文；支持多条记录确认及批量保存、草稿、历史记录修改和删除；按日、周、月及全部查询，按人员筛选及关键词搜索；人员名单及默认班次设置、报表导出、JSON 备份及合并恢复。目前数据保存在当前浏览器。
+
+登录版初步构想：尽量保留现有简洁的录入、查看、设置界面及报表功能，考虑登录后将记录和设置保存到云端，支持更换设备后继续使用，并研究原免登录版备份导入及数据隔离。账号分配方式、是否多人协作、权限、数据库及部署方式留待后续讨论，不预先定案。
+
+保留现有免登录版，不修改现有页面。本内容仍处于构想阶段，未经站长同意，不得开发。</p></section><section><h2 class="red">2026-12-12 · 最新完整构想</h2><p>一、项目定位
+面向在美国工作的华人老板、管理人员及普通员工，提供通用的工作内容、出勤、工时、收入及工资结算记录工具。适用于餐馆、超市、美甲、装修建筑、工厂维修、仓库物流、外卖、家政清洁等行业。不是 ACF 企业管理系统，不局限于微信汇报，不按行业分别开发。
+
+二、使用方式
+个人记录：记录本人每日工作、工时及收入。
+多人记录：老板或管理人员在自己的账号内管理多名员工的记录，员工姓名作为记录对象，无须分别注册。
+多工作记录：同一用户可分别记录多个工作单位或工作项目。
+建议开放注册，每个账号拥有独立数据空间，账号之间严格隔离；第一版不引入复杂角色及审批流程。
+
+三、通用记录项目
+日期为基础必填项；姓名、工作内容、工作单位或项目、地点、班次、上下班时间、休息时间、工作时长、正常工资、加班工资、小费、提成、工作数量、其他收入、支出费用、结算状态及备注等按需要开启或关闭。未开启项目不占用录入界面。提供餐馆、美甲、超市、维修、装修等行业预设，用户可自行调整，不限制行业。关闭字段不应删除已有历史数据。
+
+四、录入
+参考 https://m.openaa.com/wxwork.html 的简洁移动端操作方式，支持直接粘贴微信汇报原文或手动输入、多条记录确认、批量保存、云端草稿、复制昨日记录、一键上下班及手动补录。支持跨午夜班次、休息时间和工时计算。按用户启用项目显示输入项；收入可自动计算，也允许按实际情况手动记录。保留现有免登录版，不修改原页面。
+
+五、查看
+按日、周、月及全部查询，按人员、工作单位或项目筛选，支持关键词搜索、历史记录修改及删除。保留工作内容原文及段落。导出及分享支持微信文字、Excel、PDF，并考虑中英文报表。
+
+六、统计
+独立统计栏目，按日期范围、人员及工作汇总出勤天数、工时、工资、小费、提成、其他收入及支出。支持工资核对，区分应收或应付、已结算、未结算及部分结算，避免将重复结算计入收入。具体结算规则后续细化。
+
+七、工资及收入方式
+支持时薪（小时×时薪）、日薪（天数×日薪）、固定月薪、计件（数量×单价）、提成（业绩×比例）、小费及手动固定金额，允许组合使用。正常工资、加班工资、小费、提成等分别记录，避免重复计算。默认美元。统计用于记录及核对，不代替正式发薪、报税或劳动法规合规计算；加班规则及具体计算细节后续讨论。
+
+八、设置
+管理人员名单、工作单位或项目、默认班次、记录项目、行业预设、工资方式及账号设置。支持登录、退出、修改密码、JSON 备份与合并恢复，研究导入原免登录版历史备份。跨设备同步记录、设置和草稿，保护账号数据。
+
+九、主要栏目
+录入 / 查看 / 统计 / 设置。手机优先，兼容电脑和平板，保持界面简洁。仅开启工作内容时可作为工作日记；开启工时可作为工时本；开启收入可作为工资账本；添加多人可作为员工记录工具。
+
+十、技术方向
+GitHub 管理源码，Vercel 部署，Supabase 提供账号认证、数据库及 RLS 数据隔离。暂不讨论域名、仓库名称及具体部署配置。
+
+十一、构想边界
+以上为当前已讨论确认的构想方向，尚非正式开发规格。具体字段、工资结算细节、账号认证及数据结构等后续讨论。未经站长同意不得开始开发。</p></section><!-- 后续记录在此追加 section，保留原文。 --></article></main><script>
+const byId=id=>document.getElementById(id);let timer;async function copy(value){let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch{}finally{t.remove()}}byId("status").textContent=ok?"已复制":"复制失败，请手动复制";clearTimeout(timer);timer=setTimeout(()=>byId("status").textContent="",2000)}
+byId("link").onclick=()=>copy(new URL(location.pathname.split("/").pop(),"https://m.openaa.com/dev/id/").href);byId("copy").onclick=()=>copy(byId("content").innerText.trim());
+</script></body></html>
