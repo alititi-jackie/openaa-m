@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ID002 · OpenAA 开发中心 · 灵感与构想</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f5f6f8;color:#222;margin:0}main{max-width:850px;margin:auto;padding:16px}article{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;overflow-wrap:anywhere}a{color:#1459aa}h1{font-size:24px}h2{font-size:20px}.red{color:#b91c1c}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}header a{margin-right:auto}button{font:inherit;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer}section+section{border-top:1px solid #ddd;margin-top:20px;padding-top:8px}p{white-space:pre-wrap}small{color:#666}@media(max-width:480px){article{padding:14px}button{font-size:14px}}</style></head><body><main><header><a href="index.html">返回灵感与构想</a><button id="link" type="button">复制链接</button><button id="copy" type="button">复制内容</button></header><div id="status" role="status" aria-live="polite"></div><article id="content"><h1>ID002 · OpenAA 开发中心</h1><section><h2 class="red">2026-12-12 · 初始构想</h2><p>状态：构想阶段，未定稿、未授权开发。遵守 OpenAA 统一开发规范，全部适用准入条件满足、独立审查通过及站长批准后才实施。
+
+一、项目定位
+将现有 m.openaa.com/dev/ 独立为 OpenAA 开发中心，集中管理所有网站的开发档案、构想、规范、模板、待开发任务及公共组件技术档案。方便站长向其他 AI 或开发人员提供完整资料，进行审查、优化及交接。
+
+二、建议架构
+域名 dev.openaa.com；独立 GitHub 仓库 openaa-dev；GitHub Pages 静态部署，不需要数据库、Supabase 或 Vercel。支持离线浏览、全文复制、Markdown及ZIP下载。全站禁止搜索引擎收录。
+
+三、页面及链接
+首页：开发档案中心，支持网站搜索及未完成任务汇总。
+standard.html：统一开发规范。
+template/：统一项目模板。
+id/：灵感与构想，保持 id001.html、id002.html 等固定编号。
+acf.openaa.com/、openaa.com/、go.openaa.com/ 等：各网站独立档案。
+openaa-ui/：公共组件技术档案。
+
+四、统一档案标准
+每站保留 index.html、specification.md（最新完整功能及技术规格）、revision.md（原功能表及底部红字实际修改记录）、tasks.md（未完成任务）。完整功能表包含定位、域名仓库部署、页面导航、功能、界面公共组件、账号权限、业务规则、数据库、代码架构、安全异常、SEO性能兼容性、第三方服务及成本、备份恢复、维护验收及明确排除项。不适用注明理由。
+已有网站必须核对实际代码、数据库及线上部署后建档，区分已实现、待验收及计划，不凭印象编写。新项目先完成统一开发准入，再开发及验收归档。
+提供一键复制审查指令：要求 AI 核对档案及实际系统，检查功能、体验、代码冗余、公共组件、权限安全、并发异常、数据一致性、性能成本及长期维护，区分事实、风险与建议，提供证据、优先级及方案；未经站长批准不修改系统。
+建档范围覆盖 OpenAA 主站、Go、英文站、DMV、Tools、Box、靓号、域名馆、M站、ACF、OpenDTV、OpenOMG、中国蓝天视界、Hello New York、冯氏族谱及其他实际网站；openaa-ui 单独建档。建议优先主站及公共组件，其余按实际仓库清单逐步推进。
+
+五、迁移及兼容
+将现有 dev/ 目录完整迁移至新仓库根目录，保留所有档案、构想、模板、规范、编号及历史记录；核查同步和建档脚本、内部链接、复制链接、下载及离线使用，调整旧域名引用。旧 m.openaa.com/dev/ 地址建议按对应路径跳转，保留既有链接（迁移前确认跳转方式）。新站部署、DNS、HTTPS、功能及旧链接验收通过后才清理旧仓库重复内容，不影响 M 站其他功能。
+
+六、安全及维护
+所有HTML设置 noindex,nofollow 等规则，不生成SEO sitemap；核查非HTML响应头及实际收录控制。禁止收录不等于访问控制。不得保存真实密码、密钥、令牌或员工私人资料。是否使用 Cloudflare Access 或其他访问保护须在定稿前决定，兼顾 AI 阅读、离线及资料保密；核实 GitHub Pages 仓库可见性与访问保护能力。
+保留 Git 历史及档案同步检查，避免多处维护同一份资料。正式实施前核实仓库创建权限、DNS配置、部署方式、访问保护、迁移及回滚方案，并完成20项准入检查、独立审查及站长最终确认。
+
+七、当前执行边界
+本记录仅保存构想，不创建新仓库、不修改 DNS、不迁移或删除现有档案、不部署新站。待站长确认正式方案后执行。</p></section><!-- 后续记录在此追加 section，保留原文。 --></article></main><script>
+const byId=id=>document.getElementById(id);let timer;async function copy(value){let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch{}finally{t.remove()}}byId("status").textContent=ok?"已复制":"复制失败，请手动复制";clearTimeout(timer);timer=setTimeout(()=>byId("status").textContent="",2000)}
+byId("link").onclick=()=>copy(new URL(location.pathname.split("/").pop(),"https://m.openaa.com/dev/id/").href);byId("copy").onclick=()=>copy(byId("content").innerText.trim());
+</script></body></html>
