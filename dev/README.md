@@ -63,3 +63,7 @@ python3 dev/create.py box.openaa.com --name "OpenAA Box" --repo "owner/repositor
 7. 不保存真实密码、密钥、访问令牌或员工私人数据；公开部署前审核内容，隐藏链接不能替代访问控制。
 
 最新完整功能表应让未接触项目的 AI 或开发人员独立理解全部功能、页面、权限、业务规则、技术要求及验收标准。待开发文件是任务交接入口，不是额外的历史文档库。
+
+## 搜索引擎收录规则
+
+m.openaa.com 全站（包括开发档案、模板和新项目）不参与公开搜索引擎收录。所有 HTML 页面须在 head 内设置 robots noindex,nofollow；不生成或提交 SEO sitemap。robots.txt 不得屏蔽 Google 读取 noindex。直接访问、AI交接、离线使用保持正常。Markdown 等非 HTML 文件应通过站点响应头 X-Robots-Tag: noindex,nofollow 控制收录（需在实际托管或 CDN 层配置并验证）。不收录不等于访问控制，不得公开敏感数据。

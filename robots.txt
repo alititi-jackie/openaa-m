@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Allow crawlers to read the noindex metadata; do not publish a sitemap.
